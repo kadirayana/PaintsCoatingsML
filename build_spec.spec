@@ -1,118 +1,104 @@
 # -*- mode: python ; coding: utf-8 -*-
 """
-Paint Formulation AI - PyInstaller Build Specification
-=======================================================
-Bu dosya, uygulamayı tek bir EXE dosyasına paketlemek için kullanılır.
+Paint Formulation AI - tek dosya EXE (PyInstaller)
+=================================================
+Kullanıcının bilgisayarında Python gerekmez: Python ve tüm kütüphaneler EXE'nin içindedir.
 
-Kullanım:
-    pyinstaller build_spec.spec
+    pyinstaller --noconfirm --clean build_spec.spec      →  dist/PaintFormulationAI.exe
 
-Veya direkt olarak:
-    pyinstaller --noconfirm --onefile --windowed --icon=assets/icons/app_icon.ico app/main.py
+- Kullanıcı verileri (veritabanı, modeller, ayarlar, loglar) EXE'nin yanına değil
+  %LOCALAPPDATA%\\PaintFormulationAI klasörüne yazılır (bkz. app/main.py).
+- İkon/açılış ekranı görselleri: python scripts/make_icons.py
+- Paket doğrulaması: PaintFormulationAI.exe --self-test rapor.txt  (bkz. app/self_test.py)
 """
 
 import os
 import sys
 
-# Proje kök dizini
 ROOT_DIR = os.path.dirname(os.path.abspath(SPEC))
+sys.path.insert(0, ROOT_DIR)
+from src.version import APP_NAME, VERSION  # noqa: E402
 
-block_cipher = None
+ICON = os.path.join(ROOT_DIR, 'assets', 'icons', 'app_icon.ico')
+SPLASH = os.path.join(ROOT_DIR, 'assets', 'icons', 'splash.png')
 
-# Tüm Python dosyalarını topla
-added_files = [
-    # Konfigürasyon
-    ('config.ini', '.'),
-    
-    # Arayüz çevirileri (olmazsa EXE'de tüm metinler anahtar olarak görünür)
-    ('lang', 'lang'),
-    
-    # Veri ve log klasörleri (boş olarak)
-    ('data_storage/.gitkeep', 'data_storage'),
-    ('logs/.gitkeep', 'logs'),
-    
-    # Assets
-    ('assets/models/.gitkeep', 'assets/models'),
-    ('assets/templates/.gitkeep', 'assets/templates'),
-    
-    # Dokümantasyon
-    ('README_TR.txt', '.'),
-    ('LISANS.txt', '.'),
+# Çalışma anında okunan dosyalar (EXE içine gömülür)
+datas = [
+    ('lang', 'lang'),                    # arayüz çevirileri
+    ('assets/icons', 'assets/icons'),    # pencere ikonu
 ]
 
-# Hidden imports (otomatik tespit edilemeyenler)
-hidden_imports = [
-    'sqlite3',
-    'configparser',
-    'logging',
-    'tkinter',
-    'tkinter.ttk',
-    'tkinter.filedialog',
-    'tkinter.messagebox',
-    'json',
-    'csv',
-    'datetime',
-    'threading',
-    'statistics',
-    # Opsiyonel ML kütüphaneleri
-    'sklearn',
-    'sklearn.ensemble',
-    'sklearn.preprocessing',
-    'numpy',
-    'openpyxl',
+excludes = [
+    # Uygulamanın kullanmadığı büyük kütüphaneler (EXE boyutunu düşürür)
+    'xgboost',            # ~90 MB; ML scikit-learn ile çalışıyor
+    'PyQt5', 'PyQt6', 'PySide2', 'PySide6', 'wx', 'gi',   # matplotlib'in diğer arayüz eklentileri
+    'IPython', 'jupyter', 'notebook', 'pytest',
+    # Not: scipy (scikit-learn), pandas (Excel), matplotlib (grafikler) KULLANILIYOR, çıkarmayın.
 ]
 
 a = Analysis(
     ['app/main.py'],
     pathex=[ROOT_DIR],
     binaries=[],
-    datas=added_files,
-    hiddenimports=hidden_imports,
+    datas=datas,
+    hiddenimports=['app.self_test'],
     hookspath=[],
-    hooksconfig={},
+    hooksconfig={'matplotlib': {'backends': ['TkAgg', 'Agg']}},
     runtime_hooks=[],
-    excludes=[
-        # Gereksiz büyük modülleri çıkar
-        # Not: scipy (scikit-learn bağımlılığı), pandas (Excel içe aktarma) ve
-        # matplotlib (dashboard grafikleri) uygulamada kullanılıyor; hariç tutulmamalı.
-        # matplotlib dashboard grafikleri için gerekli (PIL de onun bağımlılığı)
-        'cv2',
-        'tensorflow',
-        'torch',
-        'keras',
-    ],
-    win_no_prefer_redirects=False,
-    win_private_assemblies=False,
-    cipher=block_cipher,
+    excludes=excludes,
     noarchive=False,
 )
 
-pyz = PYZ(
-    a.pure,
-    a.zipped_data,
-    cipher=block_cipher,
+pyz = PYZ(a.pure, a.zipped_data)
+
+# Tek dosya EXE açılırken kendini geçici klasöre çıkarır (10-20 sn); bu sürede açılış ekranı göster
+splash = Splash(
+    SPLASH,
+    binaries=a.binaries,
+    datas=a.datas,
+    text_pos=None,
+    always_on_top=False,
 )
+
+# Dosya Özellikleri > Ayrıntılar'da görünen sürüm bilgisi
+version_info = None
+if sys.platform == 'win32':
+    from PyInstaller.utils.win32.versioninfo import (
+        VSVersionInfo, FixedFileInfo, StringFileInfo, StringTable, StringStruct, VarFileInfo, VarStruct)
+    nums = tuple(int(x) for x in (VERSION.split('.') + ['0'] * 4)[:4])
+    version_info = VSVersionInfo(
+        ffi=FixedFileInfo(filevers=nums, prodvers=nums),
+        kids=[
+            StringFileInfo([StringTable('041F04B0', [
+                StringStruct('CompanyName', 'Kadir AYANA'),
+                StringStruct('FileDescription', APP_NAME),
+                StringStruct('FileVersion', VERSION),
+                StringStruct('InternalName', 'PaintFormulationAI'),
+                StringStruct('OriginalFilename', 'PaintFormulationAI.exe'),
+                StringStruct('ProductName', APP_NAME),
+                StringStruct('ProductVersion', VERSION),
+                StringStruct('LegalCopyright', 'MIT License'),
+            ])]),
+            VarFileInfo([VarStruct('Translation', [0x041F, 1200])]),
+        ],
+    )
 
 exe = EXE(
     pyz,
     a.scripts,
+    splash,
+    splash.binaries,
     a.binaries,
-    a.zipfiles,
     a.datas,
     [],
     name='PaintFormulationAI',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    upx=False,  # UPX numpy/sklearn DLL'lerini bozabiliyor ve antivirüs yanlış alarmlarını artırıyor
-    upx_exclude=[],
+    upx=False,           # UPX numpy/sklearn DLL'lerini bozabiliyor, antivirüs yanlış alarmını artırıyor
     runtime_tmpdir=None,
-    console=False,  # Konsol penceresi gösterme (windowed)
+    console=False,       # konsol penceresi yok
     disable_windowed_traceback=False,
-    argv_emulation=False,
-    target_arch=None,
-    codesign_identity=None,
-    entitlements_file=None,
-    icon='assets/icons/app_icon.ico' if os.path.exists('assets/icons/app_icon.ico') else None,
-    version='file_version_info.txt' if os.path.exists('file_version_info.txt') else None,
+    icon=ICON,
+    version=version_info,
 )

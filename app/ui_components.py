@@ -152,7 +152,9 @@ class PaintFormulationApp(I18nMixin):
         
         # Ana pencere
         self.root = tk.Tk()
-        self.root.title(f"{config.get('Application', 'name', fallback='Paint Formulation AI')} v{config.get('Application', 'version', fallback='1.0')}")
+        from src.version import APP_NAME, VERSION
+        self.root.title(f"{APP_NAME} v{VERSION}")
+        self._set_window_icon()
         
         # Pencere boyutu
         width = config.getint('UI', 'window_width', fallback=1200)
@@ -245,6 +247,18 @@ class PaintFormulationApp(I18nMixin):
         self.lang_var = tk.StringVar(value=I18n()._lang)
         self.lang_menu.add_radiobutton(label="Türkçe", variable=self.lang_var, value="tr", command=lambda: self._switch_language("tr"))
         self.lang_menu.add_radiobutton(label="English", variable=self.lang_var, value="en", command=lambda: self._switch_language("en"))
+
+    def _set_window_icon(self):
+        """Pencere/görev çubuğu ikonu (paketlenmiş EXE'de de bulunsun diye src'ye göre yol)"""
+        icons = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'icons')
+        try:
+            if sys.platform == 'win32' and os.path.exists(os.path.join(icons, 'app_icon.ico')):
+                self.root.iconbitmap(default=os.path.join(icons, 'app_icon.ico'))
+            elif os.path.exists(os.path.join(icons, 'app_icon.png')):
+                self._icon_image = tk.PhotoImage(file=os.path.join(icons, 'app_icon.png'))
+                self.root.iconphoto(True, self._icon_image)
+        except tk.TclError as e:
+            logger.warning(f"Pencere ikonu yüklenemedi: {e}")
 
     def _save_config(self):
         """Kullanıcı tercihlerini (dil vb.) config.ini'ye kalıcı yaz"""

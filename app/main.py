@@ -121,7 +121,6 @@ def load_config() -> ConfigParser:
         # Varsayılan değerler
         config['Application'] = {
             'name': 'Paint Formulation AI',
-            'version': '1.1.0-offline',
             'language': 'tr'
         }
         config['Database'] = {
@@ -167,7 +166,8 @@ def main():
     logger = setup_logging(config)
     logger.info("=" * 50)
     logger.info("Paint Formulation AI başlatılıyor...")
-    logger.info(f"Sürüm: {config.get('Application', 'version', fallback='1.0.0')}")
+    from src.version import VERSION
+    logger.info(f"Sürüm: {VERSION}")
     logger.info("=" * 50)
     
     configure_windows()
@@ -202,11 +202,15 @@ def main():
         app.root.report_callback_exception = lambda exc, val, tb: logger.error(
             f"Arayüz hatası: {val}", exc_info=(exc, val, tb))
 
+        # Açılış ekranını (paketlenmiş EXE açılırken gösterilir) pencere hazır olunca kapat
+        close_splash()
+
         # Uygulamayı çalıştır
         app.run()
         
     except Exception as e:
         logger.error(f"Kritik hata: {str(e)}", exc_info=True)
+        close_splash()
         # Konsolsuz EXE'de kullanıcı aksi halde hiçbir şey görmeden uygulama kapanır
         try:
             from tkinter import messagebox
@@ -220,5 +224,19 @@ def main():
         logger.info("Uygulama kapatılıyor...")
 
 
+def close_splash() -> None:
+    """PyInstaller açılış ekranını kapat (yalnızca paketlenmiş EXE'de vardır)"""
+    try:
+        import pyi_splash  # noqa: F401  (PyInstaller'ın çalışma anında sağladığı modül)
+        pyi_splash.close()
+    except Exception:
+        pass
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == '--self-test':
+        # Derleme hattı için: arayüz açmadan çekirdeği test et (bkz. app/self_test.py)
+        close_splash()
+        from app.self_test import run
+        sys.exit(run(sys.argv[2] if len(sys.argv) > 2 else os.path.join(APP_DIR, 'self_test_report.txt')))
     main()

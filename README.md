@@ -55,11 +55,16 @@ Built with Python and Tkinter, this tool helps reduce development cycles by inte
 
 ### 🚀 Installation & Setup
 
-**Windows (recommended):** install [Python 3.10+](https://www.python.org/downloads/) with
-"Add python.exe to PATH", run `scripts\setup_windows.bat` once, then start the app with
-`scripts\run_windows.bat`. To build a single-file EXE run `scripts\build_exe_windows.bat`
-(output: `dist\PaintFormulationAI.exe`, no Python needed; also built by GitHub Actions). Data, models,
-settings and logs are stored in `%LOCALAPPDATA%\PaintFormulationAI`, not next to the EXE.
+**Users (Windows, nothing to install):** download **[PaintFormulationAI.exe](https://github.com/kadirayana/PaintsCoatingsML/releases/latest/download/PaintFormulationAI.exe)**
+from the [latest release](https://github.com/kadirayana/PaintsCoatingsML/releases/latest) and double-click it.
+Python is bundled inside the EXE. If SmartScreen warns, choose *More info → Run anyway* (the EXE is unsigned).
+Data, models, settings and logs live in `%LOCALAPPDATA%\PaintFormulationAI`, so replacing the EXE with a new
+version keeps your data.
+
+**Developers (Windows):** install Python 3.10+, run `scripts\setup_windows.bat` once, start with
+`scripts\run_windows.bat`, build the EXE locally with `scripts\build_exe_windows.bat`.
+Releases: bump `VERSION` in `src/version.py`, push to main, then push a tag `v<VERSION>`; GitHub Actions
+builds, tests (`--self-test` inside the packaged EXE) and publishes the release.
 
 **Manual (any platform):**
 ```bash
@@ -117,17 +122,24 @@ Python ve Tkinter kullanılarak geliştirilen bu araç, fiziksel testlerden önc
 
 ### 🚀 Kurulum
 
-#### Windows (önerilen)
+#### Kullanıcılar için (Windows, hiçbir şey kurmanız gerekmez)
 
-1. [Python 3.10+](https://www.python.org/downloads/) kurun; kurulumda **"Add python.exe to PATH"** seçeneğini işaretleyin.
-2. Projeyi indirin (`git clone https://github.com/kadirayana/PaintsCoatingsML.git` veya GitHub'dan ZIP).
-3. `scripts\setup_windows.bat` dosyasına çift tıklayın (bir kez; sanal ortamı kurar ve bağımlılıkları yükler).
-4. Uygulamayı `scripts\run_windows.bat` ile başlatın.
+1. **[PaintFormulationAI.exe](https://github.com/kadirayana/PaintsCoatingsML/releases/latest/download/PaintFormulationAI.exe)** dosyasını [son sürüm sayfasından](https://github.com/kadirayana/PaintsCoatingsML/releases/latest) indirin.
+2. İstediğiniz bir klasöre koyup çift tıklayın. Python uygulamanın içinde gömülüdür.
+3. Windows "Bilgisayarınız korundu" uyarısı gösterirse **Ek bilgi → Yine de çalıştır** (EXE dijital imzalı değil).
 
-**Tek dosya EXE (Python gerekmez):** `scripts\build_exe_windows.bat` → `dist\PaintFormulationAI.exe`
-veya GitHub'da **Actions → Windows EXE** çalıştırmasının "Artifacts" bölümünden indirin. EXE herhangi bir
-klasörden çalıştırılabilir; veriler (veritabanı, modeller, ayarlar, loglar) EXE'nin yanına değil
-`%LOCALAPPDATA%\PaintFormulationAI` klasörüne yazılır. Hata durumunda ayrıntılar oradaki `logs\` klasöründedir.
+İlk açılış 10–20 saniye sürebilir; bu sırada açılış ekranı görünür. Veriler (veritabanı, modeller, ayarlar,
+loglar) EXE'nin yanına değil `%LOCALAPPDATA%\PaintFormulationAI` klasörüne yazılır; EXE'yi yeni sürümle
+değiştirmek verilerinizi silmez. Hata durumunda ayrıntılar oradaki `logs\` klasöründedir.
+
+#### Geliştiriciler için (Windows)
+
+1. [Python 3.10+](https://www.python.org/downloads/) kurun (**"Add python.exe to PATH"** işaretli).
+2. `scripts\setup_windows.bat` (bir kez) → `scripts\run_windows.bat` ile çalıştırın.
+3. EXE'yi yerelde derlemek: `scripts\build_exe_windows.bat` → `dist\PaintFormulationAI.exe`.
+4. **Yeni sürüm yayınlamak:** `src/version.py` içindeki `VERSION`'ı artırıp main'e gönderin, ardından
+   `git tag v<VERSION>` ve `git push origin v<VERSION>`. GitHub Actions EXE'yi derler, paketlenmiş EXE içinde
+   `--self-test` ile ML dahil çekirdeği dener ve sürümü Releases'te yayınlar.
 
 #### Elle kurulum (tüm platformlar)
 

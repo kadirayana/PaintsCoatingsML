@@ -1,16 +1,27 @@
 # Windows için tek dosya EXE üretir (hedef bilgisayarda Python gerekmez).
-# Çıktı: Actions → ilgili çalıştırma → Artifacts → PaintFormulationAI-windows
+#
+# - main'e her gönderimde: derle + test et, EXE'yi "Artifacts" olarak sakla (kontrol amaçlı)
+# - "v1.2.0" gibi bir sürüm etiketi gönderildiğinde: aynı kontrollerden sonra EXE'yi
+#   GitHub Releases'te yayınla. Kalıcı indirme bağlantısı:
+#   https://github.com/<sahip>/<depo>/releases/latest/download/PaintFormulationAI.exe
+#
+# Yeni sürüm çıkarmak: src/version.py içindeki VERSION'ı artır, main'e gönder, sonra
+#   git tag v<VERSION> && git push origin v<VERSION>
 name: Windows EXE
 
 on:
-  workflow_dispatch:      # Actions sekmesinden elle de çalıştırılabilir
+  workflow_dispatch:
   push:
-    branches: [main]      # yalnızca main: aynı commit için çift derleme/çift mail olmasın
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: write   # yalnızca sürüm etiketi çalışmasında Release oluşturmak için
 
 jobs:
   build:
     runs-on: windows-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -18,6 +29,14 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+
+      - name: Sürüm etiketi src/version.py ile aynı mı
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $v = python -c "from src.version import VERSION; print(VERSION)"
+          if ("v$v" -ne $env:GITHUB_REF_NAME) {
+            Write-Error "Etiket $env:GITHUB_REF_NAME, src/version.py ise $v diyor"; exit 1 }
 
       - name: Bağımlılıkları yükle
         run: python -m pip install -r requirements.txt
@@ -27,6 +46,15 @@ jobs:
 
       - name: EXE derle
         run: python -m PyInstaller --noconfirm --clean build_spec.spec
+
+      - name: Paketlenmiş EXE içinde çekirdek testi (veritabanı, ML eğitimi, optimizasyon)
+        shell: pwsh
+        run: |
+          $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP 'appdata-selftest'
+          $report = Join-Path $env:RUNNER_TEMP 'self_test.txt'
+          $p = Start-Process -FilePath dist\PaintFormulationAI.exe -ArgumentList '--self-test', $report -Wait -PassThru
+          if (Test-Path $report) { Get-Content $report } else { Write-Error 'Self-test raporu oluşmadı' }
+          if ($p.ExitCode -ne 0) { Write-Error "Self-test başarısız (çıkış kodu $($p.ExitCode))"; exit 1 }
 
       - name: EXE'yi boş klasörde açıp kontrol et (duman testi)
         shell: pwsh
@@ -42,7 +70,7 @@ jobs:
           $logs = Get-ChildItem "$dataDir\logs\*.log" -ErrorAction SilentlyContinue
           if ($logs) { Get-Content $logs | Select-Object -Last 25 }
           if ($p.HasExited) { Write-Error "Uygulama erken kapandı (çıkış kodu $($p.ExitCode))"; exit 1 }
-          Stop-Process -Id $p.Id -Force
+          Get-Process PaintFormulationAI -ErrorAction SilentlyContinue | Stop-Process -Force
           if (-not $logs) { Write-Error 'Log dosyası oluşmadı'; exit 1 }
           if (-not (Select-String -Path $logs -Pattern 'Tüm başlangıç verileri yüklendi' -Quiet)) {
             Write-Error 'Başlangıç tamamlanmadı'; exit 1 }
@@ -52,8 +80,33 @@ jobs:
           $extra = Get-ChildItem $dir | Where-Object { $_.Name -ne 'PaintFormulationAI.exe' }
           if ($extra) { Write-Error "EXE klasörüne beklenmeyen dosyalar yazıldı: $($extra.Name -join ', ')"; exit 1 }
 
+      - name: EXE boyutu
+        shell: pwsh
+        run: '"{0:N1} MB" -f ((Get-Item dist\PaintFormulationAI.exe).Length / 1MB)'
+
       - uses: actions/upload-artifact@v4
         with:
           name: PaintFormulationAI-windows
           path: dist/PaintFormulationAI.exe
           retention-days: 30
+
+      - name: GitHub Release yayınla
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = @"
+          ## Kurulum gerekmez
+
+          1. Aşağıdaki **PaintFormulationAI.exe** dosyasını indirin.
+          2. İstediğiniz bir klasöre koyup çift tıklayın. Python veya başka bir program kurmanız gerekmez.
+          3. Windows "Bilgisayarınız korundu" uyarısı gösterirse: **Ek bilgi → Yine de çalıştır**
+             (program dijital olarak imzalı olmadığı için bu uyarı çıkar).
+
+          - İlk açılış 10-20 saniye sürebilir; bu sırada açılış ekranı görünür.
+          - Verileriniz (veritabanı, modeller, ayarlar, loglar) ``%LOCALAPPDATA%\PaintFormulationAI``
+            klasöründe tutulur; EXE'yi silmek ya da yeni sürümle değiştirmek verilerinizi silmez.
+          "@
+          gh release create $env:GITHUB_REF_NAME dist\PaintFormulationAI.exe `
+            --title "Paint Formulation AI $env:GITHUB_REF_NAME" --notes $notes
