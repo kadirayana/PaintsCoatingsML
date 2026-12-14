@@ -1258,6 +1258,5 @@ class TestResultsPanelV2(ttk.Frame, I18nMixin):
         self.clear_btn.config(text=t(TK.FORM_CLEAN))
         self.copy_btn.config(text=t(TK.TEST_COPY_PREVIOUS))
             
-        # Refresh current charts/insights if data exists
-        if self.current_formulation_code:
-            self._update_charts(self.current_formulation_code)
+        # Durum kartlarının metinleri dile bağlı: yeni dilde yeniden çiz
+        self._update_status_cards()

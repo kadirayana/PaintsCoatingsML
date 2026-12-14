@@ -311,10 +311,14 @@ if res.get('suggestions'):
 # ---------------------------------------------------------------- 7. Ağaç navigasyonu
 concept = q("SELECT id FROM parent_formulations WHERE concept_name = 'İç Cephe Mat'")
 if concept:
+    # Ağaç varsayılan olarak düz liste (Proje → Varyasyon); konseptler gruplama açıkken görünür
+    app.sidebar.group_var.set(True)
+    app.sidebar.refresh()
+    app.sidebar.tree.item(f'p_{PID}', open=True)
     app.sidebar.tree.selection_set(f"c_{concept[0]['id']}")
     app.sidebar._on_select(None)
     pump()
-    check('Konsept seçimi karşılaştırmayı açtı', app.notebook.index(app.notebook.select()) == 5)
+    check('Konsept seçimi karşılaştırmayı açtı', app.notebook.select() == str(app.comp_tab))
     rows = app.comparison_panel.tree.get_children() if hasattr(app.comparison_panel, 'tree') else []
     check('Karşılaştırma tablosu doldu', len(rows) > 5, f'{len(rows)} satır')
     app.comparison_panel.load_concept(concept[0]['id'])
@@ -369,9 +373,14 @@ for card in (TK.DASHBOARD_STATS_TOTAL, TK.DASHBOARD_STATS_MONTHLY, TK.DASHBOARD_
 check('Dashboard kartı sayıyı gösteriyor',
       app.dashboard.stat_cards[TK.DASHBOARD_STATS_TOTAL].value_label.cget('text') == '7',
       app.dashboard.stat_cards[TK.DASHBOARD_STATS_TOTAL].value_label.cget('text'))
-check('Ağaçta test sonucu simgesi var', any('✅' in s or '❌' in s for s in (
-    app.sidebar.tree.item(i, 'text') for c in app.sidebar.tree.get_children(f'p_{PID}')
-    for i in app.sidebar.tree.get_children(c))))
+def _all_tree_texts(tree, node=''):
+    for child in tree.get_children(node):
+        yield tree.item(child, 'text')
+        yield from _all_tree_texts(tree, child)
+
+
+check('Ağaçta test sonucu simgesi var',
+      any('✅' in s or '❌' in s for s in _all_tree_texts(app.sidebar.tree)))
 check('Dashboard içgörüleri gösteriliyor', len(app.dashboard.insight_content.winfo_children()) >= 2,
       str(len(app.dashboard.insight_content.winfo_children())))
 check('Dashboard kartları liste açıyor', len(opened) == 4 and opened[0][1] == 7, str(opened))
@@ -401,7 +410,8 @@ if target:
 # ---------------------------------------------------------------- 10. Dil
 app._switch_language('en')
 pump()
-check('Dil İngilizceye geçti', 'Optimization' in app.notebook.tab(6, 'text'), app.notebook.tab(6, 'text'))
+check('Dil İngilizceye geçti', 'Optimization' in app.adv_notebook.tab(app.opt_tab, 'text'),
+      app.adv_notebook.tab(app.opt_tab, 'text'))
 app._switch_language('tr')
 pump()
 
@@ -415,8 +425,8 @@ if shot_dir:  # isteğe bağlı: sekmelerin ekran görüntüleri (ImageMagick 'i
     app.sidebar.tree.item(f'p_{PID}', open=True)
     for child in app.sidebar.tree.get_children(f'p_{PID}'):
         app.sidebar.tree.item(child, open=True)
-    for idx, name in ((0, 'dashboard'), (3, 'test_results'), (5, 'comparison')):
-        app.notebook.select(idx)
+    for tab, name in ((app.main_tab, 'dashboard'), (app.test_tab, 'test_results'), (app.comp_tab, 'comparison')):
+        app.notebook.select(tab)
         if name == 'comparison' and concept:
             app.comparison_panel.load_concept(concept[0]['id'])
         pump(1.0)
