@@ -5,8 +5,10 @@
 #   GitHub Releases'te yayınla. Kalıcı indirme bağlantısı:
 #   https://github.com/<sahip>/<depo>/releases/latest/download/PaintFormulationML.exe
 #
-# Yeni sürüm çıkarmak: src/version.py içindeki VERSION'ı artır, main'e gönder, sonra
+# Yeni sürüm çıkarmak: src/version.py içindeki VERSION'ı artır, main'e gönder, sonra ya
 #   git tag v<VERSION> && git push origin v<VERSION>
+# ya da GitHub'da Releases → "Draft a new release" → etiket v<VERSION> (main) → Publish.
+# İkisinde de EXE derlenip test edilir ve Release'e eklenir.
 name: Windows EXE
 
 on:
@@ -107,6 +109,16 @@ jobs:
           - İlk açılış 10-20 saniye sürebilir; bu sırada açılış ekranı görünür.
           - Verileriniz (veritabanı, modeller, ayarlar, loglar) ``%LOCALAPPDATA%\PaintFormulationML``
             klasöründe tutulur; EXE'yi silmek ya da yeni sürümle değiştirmek verilerinizi silmez.
+
+          Geliştirici: Kadir AYANA · © 2026
           "@
-          gh release create $env:GITHUB_REF_NAME dist\PaintFormulationML.exe `
-            --title "Paint Formulation ML $env:GITHUB_REF_NAME" --notes $notes
+          $tag = $env:GITHUB_REF_NAME
+          # Sürüm GitHub web arayüzünden oluşturulduysa Release zaten vardır: EXE'yi ona ekle
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag dist\PaintFormulationML.exe --clobber
+            $body = gh release view $tag --json body --jq .body
+            if (-not $body.Trim()) { gh release edit $tag --notes $notes }
+          } else {
+            gh release create $tag dist\PaintFormulationML.exe --title "Paint Formulation ML $tag" --notes $notes
+          }
