@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Sürekli Öğrenen ML Motoru
+Paint Formulation ML - Sürekli Öğrenen ML Motoru
 =================================================
 Formülasyon verileriyle sürekli öğrenen ve optimize eden ML sistemi
 

@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - ML Router
+Paint Formulation ML - ML Router
 =================================
 Hibrit ML yönlendirici - İnternet durumuna göre API veya lokal model seçimi
 """

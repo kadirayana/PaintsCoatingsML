@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Turkish Messages
+Paint Formulation ML - Turkish Messages
 ========================================
 Türkçe hata mesajları ve kullanıcı bildirimleri
 """

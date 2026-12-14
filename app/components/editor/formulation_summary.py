@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Formulation Summary
+Paint Formulation ML - Formulation Summary
 ===========================================
 Formülasyon özet bilgileri bileşeni
 """

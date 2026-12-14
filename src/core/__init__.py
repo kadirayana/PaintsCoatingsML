@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Core Modülü
+Paint Formulation ML - Core Modülü
 ===================================
 Merkezi konfigürasyon ve sabitler
 """

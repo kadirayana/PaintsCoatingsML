@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Akıllı hammadde Öneri Sistemi
+Paint Formulation ML - Akıllı hammadde Öneri Sistemi
 ====================================================
 Kimya mühendisi gibi düşünen öneri motoru
 

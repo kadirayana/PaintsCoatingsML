@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Dashboard Panel
+Paint Formulation ML - Dashboard Panel
 =======================================
 İstatistikler ve grafikler içeren dashboard bileşeni
 """

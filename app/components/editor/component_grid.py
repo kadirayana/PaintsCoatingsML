@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Component Grid
+Paint Formulation ML - Component Grid
 ======================================
 Formülasyon bileşenlerini gösteren Treeview tabanlı grid
 """

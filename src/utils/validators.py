@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Input Validation (Girdi Doğrulama)
+Paint Formulation ML - Input Validation (Girdi Doğrulama)
 =========================================================
 UI ve API için girdi doğrulama fonksiyonları
 """

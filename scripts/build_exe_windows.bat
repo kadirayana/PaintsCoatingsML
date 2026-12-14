@@ -1,6 +1,6 @@
 @echo off
 REM ============================================================
-REM  Paint Formulation AI - tek dosya EXE olusturur (dist\PaintFormulationAI.exe)
+REM  Paint Formulation ML - tek dosya EXE olusturur (dist\PaintFormulationML.exe)
 REM  Once scripts\setup_windows.bat calistirilmis olmalidir.
 REM ============================================================
 chcp 65001 >nul
@@ -12,8 +12,8 @@ if not exist venv\Scripts\python.exe (
 )
 venv\Scripts\python.exe -m PyInstaller --noconfirm --clean build_spec.spec || goto :error
 echo.
-echo EXE hazir: dist\PaintFormulationAI.exe
-echo Veriler ve loglar %%LOCALAPPDATA%%\PaintFormulationAI klasorune yazilir.
+echo EXE hazir: dist\PaintFormulationML.exe
+echo Veriler ve loglar %%LOCALAPPDATA%%\PaintFormulationML klasorune yazilir.
 pause
 exit /b 0
 

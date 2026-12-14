@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Dialogs Package
+Paint Formulation ML - Dialogs Package
 =======================================
 Dialog bileşenleri
 """

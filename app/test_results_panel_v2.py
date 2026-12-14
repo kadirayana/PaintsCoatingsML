@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Test Sonuçları Paneli V2 (Decision Support)
+Paint Formulation ML - Test Sonuçları Paneli V2 (Decision Support)
 ===================================================================
 Karar destek odaklı test sonuçları ekranı:
 - Renkli durum kartları

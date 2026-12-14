@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Passive ML Panel
+Paint Formulation ML - Passive ML Panel
 ========================================
 Insight-based ML Dashboard replacing manual control panel.
 

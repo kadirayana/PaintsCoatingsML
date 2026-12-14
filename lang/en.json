@@ -39,7 +39,11 @@
         "settings": "Settings",
         "help": "Help",
         "exit": "Exit",
-        "settings_language": "Language"
+        "settings_language": "Language",
+        "about": "About",
+        "about_title": "About",
+        "about_version": "Version",
+        "about_developer": "Developer"
     },
     "nav": {
         "project_explorer": "🗂️ Project Explorer",

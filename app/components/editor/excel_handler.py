@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Excel Handler
+Paint Formulation ML - Excel Handler
 =====================================
 Excel import/export işlemleri
 """

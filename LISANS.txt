@@ -1,9 +1,9 @@
 ================================================================================
                               LİSANS SÖZLEŞMESİ
-                    PAINT FORMULATION AI - PORTABLE EDITION
+                    PAINT FORMULATION ML - PORTABLE EDITION
 ================================================================================
 
-Telif Hakkı © 2026 Paint Formulation AI
+Telif Hakkı © 2026 Kadir AYANA
 
 Bu yazılım ve ilgili dokümantasyon dosyaları ("Yazılım"), aşağıdaki koşullara
 tabi olarak lisanslanmıştır:
@@ -43,5 +43,5 @@ Lisans ile ilgili sorularınız için: ayanakadir@hotmail.com
 
 
 ================================================================================
-                          © 2026 Paint Formulation AI
+                 Paint Formulation ML  ·  © 2026 Kadir AYANA
 ================================================================================

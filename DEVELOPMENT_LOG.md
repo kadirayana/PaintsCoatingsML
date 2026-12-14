@@ -1,4 +1,4 @@
-# 🔬 Paint Formulation AI - Geliştirme Günlüğü
+# 🔬 Paint Formulation ML - Geliştirme Günlüğü
 > Bu dosya projenin ML bileşenlerinin durumunu ve gelişim sürecini takip eder.
 
 ---

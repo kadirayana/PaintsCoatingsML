@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Reçete Dönüştürücü (Recipe Transformer)
+Paint Formulation ML - Reçete Dönüştürücü (Recipe Transformer)
 ===========================================================
 Reçete verilerini (hammadde listesi ve oranlar) ML modelleri için
 sabit boyutlu sayısal vektörlere dönüştürür.

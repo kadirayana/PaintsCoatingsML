@@ -1,12 +1,12 @@
 ================================================================================
-                    PAINT FORMULATION AI - PORTABLE EDITION
+                    PAINT FORMULATION ML - PORTABLE EDITION
                          Boya Formülasyonu Yönetim Sistemi
                                    Sürüm 1.1.0
 ================================================================================
 
 HAKKINDA
 --------
-Paint Formulation AI, boya formülasyonlarınızı yönetmenizi, analiz etmenizi ve
+Paint Formulation ML, boya formülasyonlarınızı yönetmenizi, analiz etmenizi ve
 Makine öğrenmesi destekli öneriler almanızı sağlayan bir masaüstü uygulamasıdır.
 
 Uygulama, internet bağlantısı olmadan da tam fonksiyonel çalışabilir (Hibrit Mod).
@@ -14,13 +14,13 @@ Uygulama, internet bağlantısı olmadan da tam fonksiyonel çalışabilir (Hibr
 
 KURULUM
 -------
-Kurulum gerektirmez! PaintFormulationAI.exe dosyasını çift tıklayarak 
+Kurulum gerektirmez! PaintFormulationML.exe dosyasını çift tıklayarak 
 uygulamayı başlatabilirsiniz.
 
 
 KULLANIM
 --------
-1. PaintFormulationAI.exe dosyasına çift tıklayın
+1. PaintFormulationML.exe dosyasına çift tıklayın
 2. Uygulama açıldığında yeni bir proje oluşturun veya mevcut projeyi açın
 3. Excel dosyanızı sürükleyip bırakarak verileri import edin
 4. Dashboard üzerinde grafikler ve analizleri inceleyin
@@ -29,7 +29,7 @@ KULLANIM
 
 DOSYA YAPISI
 ------------
-PaintFormulationAI.exe  - Ana uygulama dosyası
+PaintFormulationML.exe  - Ana uygulama dosyası
 config.ini              - Konfigürasyon ayarları
 data_storage/           - Veritabanı ve veri dosyaları
   └── db.sqlite         - SQLite veritabanı
@@ -62,5 +62,5 @@ Sorularınız için: support@example.com
 
 
 ================================================================================
-                          © 2024 Paint Formulation AI
+                          © 2026 Kadir AYANA
 ================================================================================

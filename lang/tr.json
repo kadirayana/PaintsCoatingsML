@@ -39,7 +39,11 @@
         "settings": "Ayarlar",
         "help": "Yardım",
         "exit": "Çıkış",
-        "settings_language": "Dil"
+        "settings_language": "Dil",
+        "about": "Hakkında",
+        "about_title": "Hakkında",
+        "about_version": "Sürüm",
+        "about_developer": "Geliştirici"
     },
     "nav": {
         "project_explorer": "🗂️ Proje Gezgini",

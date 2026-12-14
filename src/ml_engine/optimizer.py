@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - İleri Seviye Optimizasyon Motoru (Reverse Model)
+Paint Formulation ML - İleri Seviye Optimizasyon Motoru (Reverse Model)
 ===================================================================
 Genetik Algoritma kullanarak hedeflenen özelliklelere sahip en iyi reçeteyi bulur.
 

@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Project Panel Component
+Paint Formulation ML - Project Panel Component
 ===============================================
 Proje yönetim paneli bileşeni
 """

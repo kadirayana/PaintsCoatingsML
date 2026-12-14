@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Modern Dark Theme
+Paint Formulation ML - Modern Dark Theme
 ========================================
 Centralized theme configuration for the application.
 VS Code Dark+ inspired color palette with Data Science focus.

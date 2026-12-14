@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Utils Package
+Paint Formulation ML - Utils Package
 =====================================
 """
 

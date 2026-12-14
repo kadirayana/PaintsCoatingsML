@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Status Bar Component
+Paint Formulation ML - Status Bar Component
 ============================================
 Durum çubuğu bileşeni
 """
@@ -27,6 +27,12 @@ class StatusBar(ttk.Frame, I18nMixin):
         
         self.connection_label = ttk.Label(self, text="", anchor=tk.E)
         self.connection_label.pack(side=tk.RIGHT, padx=5)
+
+        # Sahiplik: her ekranda görünen telif ibaresi
+        from src.version import APP_NAME, VERSION, COPYRIGHT
+        self.owner_label = ttk.Label(self, text=f"{APP_NAME} v{VERSION}  ·  {COPYRIGHT}",
+                                     anchor=tk.E, foreground='#9E9E9E')
+        self.owner_label.pack(side=tk.RIGHT, padx=10)
         
         self._is_online = False
         self._is_processing = False

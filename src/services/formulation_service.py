@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Formulation Service
+Paint Formulation ML - Formulation Service
 ============================================
 Formülasyon yönetimi, otomatik hesaplamalar ve anlık tahminler.
 

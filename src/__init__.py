@@ -1,7 +1,7 @@
 """
-Paint Formulation AI - Source Package
+Paint Formulation ML - Source Package
 ======================================
 """
 
 __version__ = '1.1.0-offline'
-__author__ = 'Paint Formulation AI Team'
+__author__ = 'Kadir AYANA'

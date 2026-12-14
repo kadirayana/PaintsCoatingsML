@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Ana Uygulama Modülü
+Paint Formulation ML - Ana Uygulama Modülü
 ==========================================
 Boya formülasyonu yönetimi ve hibrit ML öneri sistemi
 
@@ -13,13 +13,14 @@ from datetime import datetime
 from configparser import ConfigParser
 
 def _user_data_dir() -> str:
-    """Kullanıcı veri klasörü: Windows'ta %LOCALAPPDATA%\\PaintFormulationAI"""
+    """Kullanıcı veri klasörü: Windows'ta %LOCALAPPDATA%\\PaintFormulationML"""
     base = os.environ.get('LOCALAPPDATA') or os.path.join(os.path.expanduser('~'), '.local', 'share')
-    return os.path.join(base, 'PaintFormulationAI')
+    return os.path.join(base, 'PaintFormulationML')
 
 
 def _migrate_from_exe_folder(old_dir: str, new_dir: str) -> None:
-    """Eski sürüm verileri EXE'nin yanına yazıyordu; varsa bir kez yeni konuma kopyala."""
+    """Eski bir konumdaki verileri (veritabanı, modeller, ayarlar) yeni konuma bir kez kopyala.
+    Yeni konumda zaten veritabanı varsa hiçbir şey yapmaz."""
     import shutil
     old_db = os.path.join(old_dir, 'data_storage', 'db.sqlite')
     new_db = os.path.join(new_dir, 'data_storage', 'db.sqlite')
@@ -39,10 +40,14 @@ if getattr(sys, 'frozen', False):
     # (aksi halde EXE masaüstünde çalıştırılınca masaüstü klasörlerle dolar, Program Files'ta da yazılamaz)
     APP_DIR = _user_data_dir()
     os.makedirs(APP_DIR, exist_ok=True)
-    try:
-        _migrate_from_exe_folder(os.path.dirname(sys.executable), APP_DIR)
-    except OSError:
-        pass
+    # Önceki sürümlerin veri konumları (önce en yenisi):
+    #  - %LOCALAPPDATA%\PaintFormulationAI  (uygulamanın eski adı)
+    #  - EXE'nin yanı                        (ilk EXE sürümü)
+    for _old in (os.path.join(os.path.dirname(APP_DIR), 'PaintFormulationAI'), os.path.dirname(sys.executable)):
+        try:
+            _migrate_from_exe_folder(_old, APP_DIR)
+        except OSError:
+            pass
 else:
     # Normal Python script olarak çalışıyoruz
     APP_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -77,7 +82,7 @@ def configure_windows() -> None:
         except Exception:
             pass
     try:
-        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('PaintFormulationAI.Desktop')
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('PaintFormulationML.Desktop')
     except Exception:
         pass
 
@@ -107,7 +112,7 @@ def setup_logging(config: ConfigParser) -> logging.Logger:
         handlers=handlers
     )
     
-    return logging.getLogger('PaintFormulationAI')
+    return logging.getLogger('PaintFormulationML')
 
 
 def load_config() -> ConfigParser:
@@ -120,7 +125,7 @@ def load_config() -> ConfigParser:
     else:
         # Varsayılan değerler
         config['Application'] = {
-            'name': 'Paint Formulation AI',
+            'name': 'Paint Formulation ML',
             'language': 'tr'
         }
         config['Database'] = {
@@ -165,9 +170,9 @@ def main():
     # Loglama başlat
     logger = setup_logging(config)
     logger.info("=" * 50)
-    logger.info("Paint Formulation AI başlatılıyor...")
-    from src.version import VERSION
-    logger.info(f"Sürüm: {VERSION}")
+    logger.info("Paint Formulation ML başlatılıyor...")
+    from src.version import VERSION, COPYRIGHT
+    logger.info(f"Sürüm: {VERSION}  {COPYRIGHT}")
     logger.info("=" * 50)
     
     configure_windows()
@@ -215,7 +220,7 @@ def main():
         try:
             from tkinter import messagebox
             messagebox.showerror(
-                "Paint Formulation AI",
+                "Paint Formulation ML",
                 f"Uygulama başlatılamadı:\n\n{e}\n\nAyrıntılar: {os.path.join(APP_DIR, 'logs')}")
         except Exception:
             pass

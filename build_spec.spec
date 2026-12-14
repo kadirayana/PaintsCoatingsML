@@ -1,15 +1,15 @@
 # -*- mode: python ; coding: utf-8 -*-
 """
-Paint Formulation AI - tek dosya EXE (PyInstaller)
+Paint Formulation ML - tek dosya EXE (PyInstaller)
 =================================================
 Kullanıcının bilgisayarında Python gerekmez: Python ve tüm kütüphaneler EXE'nin içindedir.
 
-    pyinstaller --noconfirm --clean build_spec.spec      →  dist/PaintFormulationAI.exe
+    pyinstaller --noconfirm --clean build_spec.spec      →  dist/PaintFormulationML.exe
 
 - Kullanıcı verileri (veritabanı, modeller, ayarlar, loglar) EXE'nin yanına değil
-  %LOCALAPPDATA%\\PaintFormulationAI klasörüne yazılır (bkz. app/main.py).
+  %LOCALAPPDATA%\\PaintFormulationML klasörüne yazılır (bkz. app/main.py).
 - İkon/açılış ekranı görselleri: python scripts/make_icons.py
-- Paket doğrulaması: PaintFormulationAI.exe --self-test rapor.txt  (bkz. app/self_test.py)
+- Paket doğrulaması: PaintFormulationML.exe --self-test rapor.txt  (bkz. app/self_test.py)
 """
 
 import os
@@ -17,7 +17,7 @@ import sys
 
 ROOT_DIR = os.path.dirname(os.path.abspath(SPEC))
 sys.path.insert(0, ROOT_DIR)
-from src.version import APP_NAME, VERSION  # noqa: E402
+from src.version import APP_NAME, VERSION, AUTHOR, COPYRIGHT, HOMEPAGE  # noqa: E402
 
 ICON = os.path.join(ROOT_DIR, 'assets', 'icons', 'app_icon.ico')
 SPLASH = os.path.join(ROOT_DIR, 'assets', 'icons', 'splash.png')
@@ -70,14 +70,15 @@ if sys.platform == 'win32':
         ffi=FixedFileInfo(filevers=nums, prodvers=nums),
         kids=[
             StringFileInfo([StringTable('041F04B0', [
-                StringStruct('CompanyName', 'Kadir AYANA'),
+                StringStruct('CompanyName', AUTHOR),
                 StringStruct('FileDescription', APP_NAME),
                 StringStruct('FileVersion', VERSION),
-                StringStruct('InternalName', 'PaintFormulationAI'),
-                StringStruct('OriginalFilename', 'PaintFormulationAI.exe'),
+                StringStruct('InternalName', 'PaintFormulationML'),
+                StringStruct('OriginalFilename', 'PaintFormulationML.exe'),
                 StringStruct('ProductName', APP_NAME),
                 StringStruct('ProductVersion', VERSION),
-                StringStruct('LegalCopyright', 'MIT License'),
+                StringStruct('LegalCopyright', COPYRIGHT),
+                StringStruct('Comments', f'{APP_NAME} - {AUTHOR} - {HOMEPAGE}'),
             ])]),
             VarFileInfo([VarStruct('Translation', [0x041F, 1200])]),
         ],
@@ -91,7 +92,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='PaintFormulationAI',
+    name='PaintFormulationML',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

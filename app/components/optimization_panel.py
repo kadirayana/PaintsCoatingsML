@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Reçete Optimizasyonu Paneli
+Paint Formulation ML - Reçete Optimizasyonu Paneli
 ==================================================
 Hedef özellikleri alır, Genetik Algoritma (MLOptimizer) ile reçete önerir.
 """

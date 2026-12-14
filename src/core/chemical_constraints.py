@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Kimyasal Kısıtlar Modülü
+Paint Formulation ML - Kimyasal Kısıtlar Modülü
 ================================================
 Reçetelerin kimyasal geçerliliğini kontrol eden kural motoru.
 

@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Offline Yardımcı Fonksiyonlar
+Paint Formulation ML - Offline Yardımcı Fonksiyonlar
 =====================================================
 Offline mod için yardımcı fonksiyonlar ve araçlar
 """

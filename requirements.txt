@@ -1,4 +1,4 @@
-# Paint Formulation AI - Gereksinimler
+# Paint Formulation ML - Gereksinimler
 # =====================================
 # Bu dosya, projenin çalışması için gerekli Python kütüphanelerini listeler.
 #

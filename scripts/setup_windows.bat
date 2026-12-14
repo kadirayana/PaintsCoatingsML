@@ -1,6 +1,6 @@
 @echo off
 REM ============================================================
-REM  Paint Formulation AI - Windows kurulum
+REM  Paint Formulation ML - Windows kurulum
 REM  Sanal ortam (venv) olusturur ve bagimliliklari yukler.
 REM  Bir kez calistirmaniz yeterli.
 REM ============================================================

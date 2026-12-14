@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Intelligent Excel Workflow
+Paint Formulation ML - Intelligent Excel Workflow
 =================================================
 Smart template generation with embedded metadata and transactional database integrity.
 
@@ -46,7 +46,7 @@ class TemplateMetadata:
     project_name: str = ""
     template_version: str = "v2.1"
     generated_timestamp: str = ""
-    generated_by: str = "PaintFormulationAI"
+    generated_by: str = "PaintFormulationML"
     
     def __post_init__(self):
         if not self.generated_timestamp:

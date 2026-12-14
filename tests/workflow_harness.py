@@ -415,6 +415,34 @@ check('Dil İngilizceye geçti', 'Optimization' in app.adv_notebook.tab(app.opt_
 app._switch_language('tr')
 pump()
 
+shot_dir = os.environ.get('HARNESS_SHOT_DIR')
+# ---------------------------------------------------------------- 11. Sahiplik
+from src.version import APP_NAME, AUTHOR  # noqa: E402
+check('Pencere başlığında uygulama adı', app.root.title().startswith(APP_NAME), app.root.title())
+check('Durum çubuğunda telif sahibi', AUTHOR in app.status_bar.owner_label.cget('text'),
+      app.status_bar.owner_label.cget('text'))
+app._show_about()
+pump()
+about = [w for w in app.root.winfo_children() if w.winfo_class() == 'Toplevel']
+about_texts = []
+if about:
+    stack = list(about[-1].winfo_children())
+    while stack:
+        w = stack.pop()
+        stack.extend(w.winfo_children())
+        try:
+            about_texts.append(str(w.cget('text')))
+        except tk.TclError:
+            pass
+check('Hakkında penceresi geliştiriciyi gösteriyor', any(AUTHOR in x for x in about_texts), str(about_texts))
+if about and shot_dir:
+    import subprocess
+    about[-1].lift()
+    pump(0.8)
+    subprocess.run(['import', '-window', 'root', os.path.join(shot_dir, 'about.png')])
+for w in about:
+    w.destroy()
+
 # ---------------------------------------------------------------- Sonuç
 pump(0.5)
 check('Arayüz geri çağrılarında yakalanmamış hata yok', not CALLBACK_ERRORS, '\n'.join(CALLBACK_ERRORS)[:1500])

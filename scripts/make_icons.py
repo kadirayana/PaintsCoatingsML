@@ -55,7 +55,7 @@ def main():
 
     import sys
     sys.path.insert(0, ROOT)
-    from src.version import APP_NAME, VERSION
+    from src.version import APP_NAME, VERSION, COPYRIGHT
     w, h = 600, 260
     splash = Image.new('RGB', (w, h), (30, 30, 30))
     d = ImageDraw.Draw(splash)
@@ -63,7 +63,8 @@ def main():
     splash.paste(icon.resize((140, 140), Image.LANCZOS), (36, 50), icon.resize((140, 140), Image.LANCZOS))
     d.text((200, 70), APP_NAME, font=font(26, bold=True), fill=WHITE)
     d.text((200, 112), f'Sürüm {VERSION}', font=font(16), fill=(170, 170, 170))
-    d.text((200, 160), 'Yükleniyor…', font=font(18), fill=(200, 200, 200))
+    d.text((200, 150), 'Yükleniyor…', font=font(18), fill=(200, 200, 200))
+    d.text((200, 205), COPYRIGHT, font=font(15), fill=(150, 150, 150))
     splash.save(os.path.join(OUT, 'splash.png'))
     print('ikon ve açılış ekranı üretildi:', OUT)
 

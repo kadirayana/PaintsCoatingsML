@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Excel Import & Material Synchronization
+Paint Formulation ML - Excel Import & Material Synchronization
 ==============================================================
 Advanced Excel import with lazy material creation and two-way binding support.
 

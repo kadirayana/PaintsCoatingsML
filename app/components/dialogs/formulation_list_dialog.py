@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Formulation List Dialog
+Paint Formulation ML - Formulation List Dialog
 ===============================================
 Formülasyon listesi popup penceresi
 """

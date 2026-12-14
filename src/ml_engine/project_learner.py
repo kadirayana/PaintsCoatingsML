@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Proje Bazlı ML Öğrenici
+Paint Formulation ML - Proje Bazlı ML Öğrenici
 ===============================================
 Her proje için ayrı model yönetimi
 

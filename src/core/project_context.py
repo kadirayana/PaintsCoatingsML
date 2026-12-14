@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Project Context Manager
+Paint Formulation ML - Project Context Manager
 ==============================================
 Tek gerçek kaynak (Single Source of Truth) olarak proje ve formülasyon
 state yönetimi. EventBus ile tüm UI panellerini otomatik bilgilendirir.

@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Trial List Dialog
+Paint Formulation ML - Trial List Dialog
 =========================================
 Test sonuçları listesi popup penceresi
 """

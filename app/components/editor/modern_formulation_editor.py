@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Modern Formulation Editor
+Paint Formulation ML - Modern Formulation Editor
 =================================================
 Excel-style formulation editor with inline editing.
 

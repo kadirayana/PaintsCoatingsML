@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Editor Components Package
+Paint Formulation ML - Editor Components Package
 =================================================
 Formülasyon editörü modüler bileşenleri
 """

@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Progress Dialog (İlerleme Diyaloğu)
+Paint Formulation ML - Progress Dialog (İlerleme Diyaloğu)
 =========================================================
 Uzun süren işlemler için ilerleme göstergesi
 """

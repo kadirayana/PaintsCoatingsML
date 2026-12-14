@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Project Dialog
+Paint Formulation ML - Project Dialog
 =======================================
 Proje oluşturma/düzenleme diyaloğu
 """

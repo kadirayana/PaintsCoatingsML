@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Uncertainty Estimation Modülü
+Paint Formulation ML - Uncertainty Estimation Modülü
 =====================================================
 Model tahminlerinin güven aralığını hesaplayan sistem.
 

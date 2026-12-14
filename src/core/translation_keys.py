@@ -35,6 +35,10 @@ class TK:
     MENU_HELP = "menu.help"
     MENU_EXIT = "menu.exit"
     SETTINGS_LANGUAGE = "menu.settings_language"
+    MENU_ABOUT = "menu.about"
+    ABOUT_TITLE = "menu.about_title"
+    ABOUT_VERSION = "menu.about_version"
+    ABOUT_DEVELOPER = "menu.about_developer"
 
     # Navigation / Sidebar
     NAV_PROJECT_EXPLORER = "nav.project_explorer"

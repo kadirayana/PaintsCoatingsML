@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Sabitler
+Paint Formulation ML - Sabitler
 ================================
 Uygulama genelinde kullanılan sabitler ve enum değerleri
 """
@@ -11,7 +11,7 @@ from enum import Enum, auto
 # Uygulama Sabitleri
 # ============================================================================
 
-APP_NAME = "Paint Formulation AI"
+APP_NAME = "Paint Formulation ML"
 APP_VERSION = "1.2.0"
 APP_AUTHOR = "Paint AI Team"
 

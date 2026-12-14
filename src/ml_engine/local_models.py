@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Lokal ML Modelleri
+Paint Formulation ML - Lokal ML Modelleri
 ==========================================
 Scikit-learn tabanlı offline ML modelleri
 """

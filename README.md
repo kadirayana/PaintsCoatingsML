@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎨 Paint Formulation AI
+# 🎨 Paint Formulation ML
 
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -20,7 +20,7 @@
 
 ### 📋 About
 
-**Paint Formulation AI** is a desktop application designed for paint and coatings R&D engineers. It streamlines the formulation development process by combining traditional recipe management with machine learning-powered predictions.
+**Paint Formulation ML** is a desktop application designed for paint and coatings R&D engineers. It streamlines the formulation development process by combining traditional recipe management with machine learning-powered predictions.
 
 Built with Python and Tkinter, this tool helps reduce development cycles by intelligently analyzing historical data to predict coating performance before physical testing. It can work fully offline or in hybrid mode.
 
@@ -55,10 +55,10 @@ Built with Python and Tkinter, this tool helps reduce development cycles by inte
 
 ### 🚀 Installation & Setup
 
-**Users (Windows, nothing to install):** download **[PaintFormulationAI.exe](https://github.com/kadirayana/PaintsCoatingsML/releases/latest/download/PaintFormulationAI.exe)**
+**Users (Windows, nothing to install):** download **[PaintFormulationML.exe](https://github.com/kadirayana/PaintsCoatingsML/releases/latest/download/PaintFormulationML.exe)**
 from the [latest release](https://github.com/kadirayana/PaintsCoatingsML/releases/latest) and double-click it.
 Python is bundled inside the EXE. If SmartScreen warns, choose *More info → Run anyway* (the EXE is unsigned).
-Data, models, settings and logs live in `%LOCALAPPDATA%\PaintFormulationAI`, so replacing the EXE with a new
+Data, models, settings and logs live in `%LOCALAPPDATA%\PaintFormulationML`, so replacing the EXE with a new
 version keeps your data.
 
 **Developers (Windows):** install Python 3.10+, run `scripts\setup_windows.bat` once, start with
@@ -87,7 +87,7 @@ for a step-by-step guide.
 
 ### 📋 Hakkında
 
-**Paint Formulation AI**, boya ve kaplama Ar-Ge mühendisleri için tasarlanmış modern bir masaüstü uygulamasıdır. Geleneksel reçete yönetimini makine öğrenimi destekli tahminlerle birleştirerek formülasyon geliştirme sürecini kolaylaştırır.
+**Paint Formulation ML**, boya ve kaplama Ar-Ge mühendisleri için tasarlanmış modern bir masaüstü uygulamasıdır. Geleneksel reçete yönetimini makine öğrenimi destekli tahminlerle birleştirerek formülasyon geliştirme sürecini kolaylaştırır.
 
 Python ve Tkinter kullanılarak geliştirilen bu araç, fiziksel testlerden önce kaplama performansını tahmin etmek için geçmiş verileri akıllıca analiz ederek geliştirme döngülerini ve maliyetleri azaltmaya yardımcı olur. İnternet olmadan da (offline mod) tam yetkiyle çalışabilir.
 
@@ -124,19 +124,19 @@ Python ve Tkinter kullanılarak geliştirilen bu araç, fiziksel testlerden önc
 
 #### Kullanıcılar için (Windows, hiçbir şey kurmanız gerekmez)
 
-1. **[PaintFormulationAI.exe](https://github.com/kadirayana/PaintsCoatingsML/releases/latest/download/PaintFormulationAI.exe)** dosyasını [son sürüm sayfasından](https://github.com/kadirayana/PaintsCoatingsML/releases/latest) indirin.
+1. **[PaintFormulationML.exe](https://github.com/kadirayana/PaintsCoatingsML/releases/latest/download/PaintFormulationML.exe)** dosyasını [son sürüm sayfasından](https://github.com/kadirayana/PaintsCoatingsML/releases/latest) indirin.
 2. İstediğiniz bir klasöre koyup çift tıklayın. Python uygulamanın içinde gömülüdür.
 3. Windows "Bilgisayarınız korundu" uyarısı gösterirse **Ek bilgi → Yine de çalıştır** (EXE dijital imzalı değil).
 
 İlk açılış 10–20 saniye sürebilir; bu sırada açılış ekranı görünür. Veriler (veritabanı, modeller, ayarlar,
-loglar) EXE'nin yanına değil `%LOCALAPPDATA%\PaintFormulationAI` klasörüne yazılır; EXE'yi yeni sürümle
+loglar) EXE'nin yanına değil `%LOCALAPPDATA%\PaintFormulationML` klasörüne yazılır; EXE'yi yeni sürümle
 değiştirmek verilerinizi silmez. Hata durumunda ayrıntılar oradaki `logs\` klasöründedir.
 
 #### Geliştiriciler için (Windows)
 
 1. [Python 3.10+](https://www.python.org/downloads/) kurun (**"Add python.exe to PATH"** işaretli).
 2. `scripts\setup_windows.bat` (bir kez) → `scripts\run_windows.bat` ile çalıştırın.
-3. EXE'yi yerelde derlemek: `scripts\build_exe_windows.bat` → `dist\PaintFormulationAI.exe`.
+3. EXE'yi yerelde derlemek: `scripts\build_exe_windows.bat` → `dist\PaintFormulationML.exe`.
 4. **Yeni sürüm yayınlamak:** `src/version.py` içindeki `VERSION`'ı artırıp main'e gönderin, ardından
    `git tag v<VERSION>` ve `git push origin v<VERSION>`. GitHub Actions EXE'yi derler, paketlenmiş EXE içinde
    `--self-test` ile ML dahil çekirdeği dener ve sürümü Releases'te yayınlar.

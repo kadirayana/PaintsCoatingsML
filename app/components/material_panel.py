@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Material Management Panel
+Paint Formulation ML - Material Management Panel
 =================================================
 hammadde yönetimi ve kimyasal özellik düzenleme paneli.
 

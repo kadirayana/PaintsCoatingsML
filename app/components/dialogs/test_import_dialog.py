@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Test Results Import Dialog
+Paint Formulation ML - Test Results Import Dialog
 =================================================
 UI dialog for test results import with validation report.
 """

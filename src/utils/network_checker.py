@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Network Checker
+Paint Formulation ML - Network Checker
 =======================================
 İnternet bağlantısı kontrolü
 """

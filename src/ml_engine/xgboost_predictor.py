@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - XGBoost Multi-Output Predictor
+Paint Formulation ML - XGBoost Multi-Output Predictor
 ======================================================
 XGBoost-based multi-output regression for paint property prediction.
 

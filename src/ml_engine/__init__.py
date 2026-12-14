@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - ML Engine Package
+Paint Formulation ML - ML Engine Package
 ========================================
 
 Provides machine learning capabilities for paint formulation:

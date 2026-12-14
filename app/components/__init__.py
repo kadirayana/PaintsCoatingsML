@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - UI Components Package
+Paint Formulation ML - UI Components Package
 =============================================
 Modüler UI bileşenleri
 """

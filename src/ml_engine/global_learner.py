@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Global Öğrenme Modeli
+Paint Formulation ML - Global Öğrenme Modeli
 =============================================
 Tüm projelerden öğrenen ve bilgi sentezi yapan model
 

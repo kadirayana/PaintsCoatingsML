@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Merkezi Konfigürasyon Yöneticisi
+Paint Formulation ML - Merkezi Konfigürasyon Yöneticisi
 ========================================================
 config.ini dosyasını okur ve uygulama genelinde erişim sağlar
 """
@@ -43,7 +43,7 @@ class ConfigManager:
     # Varsayılan değerler
     DEFAULTS = {
         'Application': {
-            'name': 'Paint Formulation AI',
+            'name': 'Paint Formulation ML',
             'version': '1.2.0',
             'language': 'tr'
         },

@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Smart Import Dialog
+Paint Formulation ML - Smart Import Dialog
 ==========================================
 UI dialog for intelligent Excel workflow with metadata validation.
 """

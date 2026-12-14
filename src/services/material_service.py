@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Material Service
+Paint Formulation ML - Material Service
 ========================================
 TDS tabanlı hammadde yönetimi ve Excel/CSV import.
 

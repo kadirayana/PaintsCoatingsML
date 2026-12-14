@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Test Results Excel Workflow
+Paint Formulation ML - Test Results Excel Workflow
 ==================================================
 Advanced Excel import/export for Test Results with validation and atomic transactions.
 
@@ -247,7 +247,7 @@ class TestResultsTemplateGenerator:
             'Template_Type': 'TestResults',
             'Template_Version': 'v2.0',
             'Export_Timestamp': datetime.now().isoformat(),
-            'Generated_By': 'PaintFormulationAI'
+            'Generated_By': 'PaintFormulationML'
         }
         
         for row, (key, value) in enumerate(metadata.items(), 1):

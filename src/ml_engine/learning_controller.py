@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Learning Controller
+Paint Formulation ML - Learning Controller
 ===========================================
 Manages background ML training with concurrency safety.
 

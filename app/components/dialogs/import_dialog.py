@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Import Dialog
+Paint Formulation ML - Import Dialog
 ====================================
 Dialog for Excel import with lazy material creation and user notifications.
 """

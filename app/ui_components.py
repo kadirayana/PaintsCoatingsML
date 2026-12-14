@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - UI Bileşenleri
+Paint Formulation ML - UI Bileşenleri
 =====================================
 Tkinter tabanlı kullanıcı arayüzü bileşenleri
 
@@ -200,6 +200,8 @@ class PaintFormulationApp(I18nMixin):
         
         self.file_menu.entryconfig(0, label=t(TK.MENU_EXIT))
         self.settings_menu.entryconfig(0, label=t(TK.SETTINGS_LANGUAGE))
+        self.menubar.entryconfig(2, label=t(TK.MENU_HELP))
+        self.help_menu.entryconfig(0, label=t(TK.MENU_ABOUT))
         
         # Notebook sekmelerini güncelle (sıra numarasıyla değil, sekme widget'ıyla)
         tab_keys = [('notebook', 'main_tab', TK.NAV_DASHBOARD), ('notebook', 'material_tab', TK.NAV_MATERIALS),
@@ -247,6 +249,15 @@ class PaintFormulationApp(I18nMixin):
         self.lang_var = tk.StringVar(value=I18n()._lang)
         self.lang_menu.add_radiobutton(label="Türkçe", variable=self.lang_var, value="tr", command=lambda: self._switch_language("tr"))
         self.lang_menu.add_radiobutton(label="English", variable=self.lang_var, value="en", command=lambda: self._switch_language("en"))
+
+        # Yardım Menüsü
+        self.help_menu = tk.Menu(self.menubar, tearoff=0)
+        self.menubar.add_cascade(menu=self.help_menu, label=t(TK.MENU_HELP))
+        self.help_menu.add_command(label=t(TK.MENU_ABOUT), command=self._show_about)
+
+    def _show_about(self):
+        from app.components.dialogs.about_dialog import AboutDialog
+        AboutDialog(self.root)
 
     def _set_window_icon(self):
         """Pencere/görev çubuğu ikonu (paketlenmiş EXE'de de bulunsun diye src'ye göre yol)"""

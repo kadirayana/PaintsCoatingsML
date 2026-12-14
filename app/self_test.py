@@ -1,7 +1,7 @@
 """
 Paketlenmiş EXE için kendi kendine test
 =======================================
-`PaintFormulationAI.exe --self-test <rapor.txt>` arayüz açmadan, geçici bir
+`PaintFormulationML.exe --self-test <rapor.txt>` arayüz açmadan, geçici bir
 veritabanında uygulamanın çekirdeğini uçtan uca çalıştırır:
 
     proje + hammadde + reçete → test sonucu → ML eğitim verisi →

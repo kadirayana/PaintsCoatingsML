@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Background Learner Thread
+Paint Formulation ML - Background Learner Thread
 =================================================
 Thread-based background ML training for autonomous learning.
 

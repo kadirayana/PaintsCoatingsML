@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Prediction Panel
+Paint Formulation ML - Prediction Panel
 ========================================
 ML tahmin sonuçları gösterim bileşeni
 """

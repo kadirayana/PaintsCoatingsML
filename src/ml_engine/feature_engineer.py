@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Feature Engineer
+Paint Formulation ML - Feature Engineer
 ========================================
 Enhanced feature engineering for paint formulation ML models.
 

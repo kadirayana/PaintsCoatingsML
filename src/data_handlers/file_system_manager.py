@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Dosya Sistemi Yöneticisi
+Paint Formulation ML - Dosya Sistemi Yöneticisi
 ===============================================
 Excel ve CSV dosyalarıyla etkileşim kurar.
 """

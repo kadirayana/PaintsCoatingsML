@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Quick Actions Panel
+Paint Formulation ML - Quick Actions Panel
 ===========================================
 Hızlı işlemler paneli bileşeni
 """

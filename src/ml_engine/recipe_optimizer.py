@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Recipe Optimizer (Inverse Design)
+Paint Formulation ML - Recipe Optimizer (Inverse Design)
 =========================================================
 Optimizes ingredient ratios to achieve target paint properties.
 

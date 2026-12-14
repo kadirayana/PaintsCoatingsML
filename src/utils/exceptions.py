@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Custom Exception Sınıfları
+Paint Formulation ML - Custom Exception Sınıfları
 ==================================================
 Uygulama genelinde kullanılan özelleştirilmiş hata sınıfları
 """

@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Toast Notification Widget
+Paint Formulation ML - Toast Notification Widget
 =================================================
 Non-intrusive notification widget for background operations.
 

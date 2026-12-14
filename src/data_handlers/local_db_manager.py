@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Yerel Veritabanı Yöneticisi
+Paint Formulation ML - Yerel Veritabanı Yöneticisi
 ===================================================
 SQLite tabanlı gömülü veritabanı işlemleri
 """

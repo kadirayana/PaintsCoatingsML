@@ -1,5 +1,5 @@
 """
-Paint Formulation AI - Test Konfigürasyonu
+Paint Formulation ML - Test Konfigürasyonu
 ==========================================
 pytest fixtures ve test yardımcıları
 """
